@@ -1,41 +1,90 @@
-# Electricity Peak Demand Dashboard
+Electricity Peak Demand Prediction
 
-This Streamlit app provides a lightweight dashboard for exploring daily peak electricity demand and training a fast model to predict next-day peak demand.
+A machine learning–based Streamlit application for predicting next-day electricity peak demand using historical data. The project provides interactive visualization, model evaluation, and a rule-based expert system for allocating energy demand across solar, renewable, and grid sources.
 
-Files added:
+Features
 
-- `Electricity.py` — Streamlit dashboard script (renamed from `streamlit_app.py`).
-- `requirements.txt` — Python dependencies.
+Next-day peak electricity demand prediction
 
-How it works
+Random Forest and Gradient Boosting models
 
-- Loads the raw hourly CSV `hourly data(2000-2023).csv` from the project folder.
-- Aggregates to daily peak demand and builds simple features (peak, temperature, solar, weekend, holiday, day_of_week).
-- Trains a fast tree-based model (RandomForest or GradientBoosting) and evaluates on a time-based test split.
+Interactive Streamlit dashboard
 
-Run locally (PowerShell):
+Daily aggregation from hourly data
 
-```powershell
-cd "c:\Users\lenovo\Downloads\Electricity Peak Prediction Model"
-python -m pip install -r requirements.txt
+Model performance metrics (MAE, R²)
+
+Rule-based energy allocation system
+
+Feature importance visualization
+
+Tech Stack
+
+Language: Python
+
+Framework: Streamlit
+
+Libraries: Pandas, NumPy, Scikit-learn, Plotly, Joblib
+
+Tools: Jupyter Notebook, VS Code
+
+Project Structure
+├── Electricity.py            # Streamlit dashboard
+├── Model_Train.ipynb         # Model training notebook
+├── Report.ipynb              # Analysis and report
+├── model.joblib              # Trained ML model
+├── hourly data(2000-2023).csv
+├── requirements.txt
+└── README.md
+
+Dataset
+
+Hourly electricity demand data (2000–2023)
+
+Aggregated to daily peak demand
+
+Includes temperature, solar generation, weekend, and holiday indicators
+
+Workflow
+
+Load hourly electricity data
+
+Aggregate to daily peak demand
+
+Extract features
+
+Train machine learning model
+
+Evaluate model performance
+
+Predict next-day peak demand
+
+Allocate energy using expert system logic
+
+Visualize results in the dashboard
+
+Running the Application
+pip install -r requirements.txt
 streamlit run Electricity.py
-```
 
-Notes
+Limitations
 
-- The notebook in this repo trains an LSTM; this dashboard uses a fast tree-based model so you can retrain interactively. To use a pretrained LSTM, export and load the model weights in `Electricity.py`.
-- If your CSV uses different column names, the app will try some sensible fallbacks but may require small edits.
+No real-time data ingestion
 
-Code sections in `Electricity.py` (what does what)
+No backend or database integration
 
-- Imports & constants: load packages and set `DATA_PATH`/`MODEL_PATH`.
-- Data loading: `load_raw()` reads the CSV with caching.
-- Aggregation: `aggregate_daily()` converts hourly rows to daily peaks and constructs features.
-- Feature builder: `build_features()` returns X, y and aligned daily DataFrame.
-- Model training: `train_model()` trains a tree-based model (RandomForest or GradientBoosting).
-- Streamlit UI: builds the sidebar and main panels, shows raw preview, trains/loads model, evaluates, plots, and permits CSV export.
+Model performance depends on historical data quality
 
-If you want I can also:
+Future Enhancements
 
-- Add a CLI wrapper so you can run either the Streamlit app or a small CLI predictor.
-- Wire in loading of your saved LSTM `model.joblib` or Keras HDF5 model for comparison.
+Real-time data integration
+
+Deep learning models (LSTM)
+
+Cloud deployment
+
+Advanced energy optimization strategies
+
+Author
+
+Xiao
