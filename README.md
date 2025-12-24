@@ -80,4 +80,5 @@ streamlit run Electricity.py
 ---
 
 ## Author
-Xiao
+Mayank
+
